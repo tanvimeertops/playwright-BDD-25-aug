@@ -32,7 +32,9 @@ def steps_fetch_from_table(context):
 def steps_fetch_value(context):
     label_text = context.page.locator("#chrome-cpu").text_content() 
     print(f"Label text: {label_text}")  
-    context.label_value = label_text.split(":")[1].strip()  
+    match = re.search(r"\d+(?:\.\d+)?%", label_text)
+    assert match
+    context.label_value = match.group(0)
     print(f"Extracted label value: {context.label_value}")
 
 
